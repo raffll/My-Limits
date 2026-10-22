@@ -96,6 +96,9 @@ Do whatever you want. Just credit me.
 ## Changelog
 
 ```
+2.2
+- Fixed Lua warnings that appeared when loading a game.
+
 2.1
 - Sulphur Pool potions (Tamriel Rebuilt) no longer count toward the potion limit or cause overdose death.
 - Rune Bow and Helm potions (Tamriel Rebuilt) no longer count toward the potion limit.

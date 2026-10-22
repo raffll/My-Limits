@@ -46,7 +46,6 @@ for i = 1, maxSlots do
                     text = "",
                     textSize = 16,
                     textColor = normalColor,
-                    textFont = "Default",
                 },
             },
             {
