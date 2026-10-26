@@ -25,8 +25,7 @@ Block the player from eating raw ingredients that are inconsumable by real-life 
 3. WHEN an ingredient record ID matches any entry in the Block_List by exact string equality or by Lua pattern match (using `string.match` syntax), THE Ingredient_Block_System SHALL treat the ingredient as blocked.
 4. WHEN an ingredient record ID matches any entry in the Allow_List by exact string equality or by Lua pattern match, THE Ingredient_Block_System SHALL permit consumption regardless of Block_List matches.
 5. THE Ingredient_Block_System SHALL evaluate the Allow_List before the Block_List, so that allow entries take precedence.
-6. IF the player consumes a Blocked_Ingredient via a quick-key hotkey (bypassing the inventory UI handler), THEN THE Ingredient_Block_System SHALL still detect the consumption and apply the same blocking feedback on the next frame.
-7. THE Ingredient_Block_System SHALL only block eating (direct consumption for effects); using a Blocked_Ingredient as an alchemy component SHALL remain permitted.
+6. THE Ingredient_Block_System SHALL only block eating (direct consumption for effects); using a Blocked_Ingredient as an alchemy component SHALL remain permitted.
 
 ### Requirement 2: Default Block List
 
