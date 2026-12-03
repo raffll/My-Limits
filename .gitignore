@@ -6,3 +6,5 @@ meta.ini
 *.code-workspace
 .kiro/prompt.txt
 .kiro/resources/
+# Kiro specs (working documents, not part of the mod)
+/.kiro/specs/
