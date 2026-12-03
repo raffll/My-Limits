@@ -15,26 +15,24 @@ content=SPT Limits.esp
 
 All settings are configurable in-game via the OpenMW settings menu under **SPT Limits**. Changes take effect immediately and are saved per-save. Defaults come from `scripts/sptLimits/shared/config.lua`.
 
-**Potions group:**
+**Potions Group:**
 - `Potion Limit` — enable the potion drinking limit (default: on)
 - `Tracking Mode` — choose between Counter (shared cooldown) and Slots (individual per-potion tracking) (default: Counter)
 - `HUD Display` — Full (timer, limit, icons), Icons (icons only), Text (timer and limit only), or Hidden (default: Full)
 - `HUD Position` — Bottom Right, Bottom Left, Top Right, or Top Left corner; top corners stack downward, bottom corners stack upward (default: Bottom Right)
 - `Exclude Sun's Dusk Potions` — potions from the Sun's Dusk mod do not count toward the limit (default: on)
+- `Counter Mode`:
+  - `Max Potions` — maximum number of potions allowed before the cooldown resets (default: `3`)
+  - `Potion Cooldown` — game-time seconds before the potion counter resets (default: `20`)
+- `Slots Mode`:
+  - `Potion Slots` — number of potion slots available (default: `4`, max: `10`)
 
-**Potions — Counter Mode:**
-- `Max Potions` — maximum number of potions allowed before the cooldown resets (default: `3`)
-- `Potion Cooldown` — game-time seconds before the potion counter resets (default: `20`)
-
-**Potions — Slots Mode:**
-- `Potion Slots` — number of potion slots available (default: `4`, max: `10`)
-
-**Stats group:**
+**Stats Group:**
 - `Stat Limit` — enable attribute and skill caps (default: on)
 - `Attribute Cap` — maximum value for any attribute (default: `300`)
 - `Skill Cap` — maximum value for any skill (default: `150`)
 
-**Training group:**
+**Training Group:**
 - `Training Limit` — enable the per-level training session limit (default: on)
 - `Max Training Sessions` — maximum training sessions allowed per level (default: `5`)
 

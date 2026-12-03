@@ -1,0 +1,111 @@
+[center][size=6][b][color=#e8c26a]Stats, Potions, and Training Limits (OpenMW)[/color][/b][/size][/center]
+
+Introduces configurable limits on attributes, skills, potion consumption, and training sessions. OpenMW only, rewritten from scratch.
+
+[size=5][b][color=#6fb7e8]Installation[/color][/b][/size]
+Requires OpenMW 0.49+. Copy [color=#7fd4d4]SPT Limits.omwscripts[/color], [color=#7fd4d4]SPT Limits.esp[/color], the [color=#7fd4d4]scripts/[/color] folder, and the [color=#7fd4d4]l10n/[/color] folder into your data path. Add to [color=#7fd4d4]openmw.cfg[/color]:
+
+[color=#7fd4d4]content=SPT Limits.omwscripts[/color]
+[color=#7fd4d4]content=SPT Limits.esp[/color]
+
+[size=5][b][color=#6fb7e8]Configuration[/color][/b][/size]
+All settings are configurable in-game via the OpenMW settings menu under [b][color=#e8c26a]SPT Limits[/color][/b]. Changes take effect immediately and are saved per-save. Defaults come from [color=#7fd4d4]scripts/sptLimits/shared/config.lua[/color].
+
+[color=#8fd18a]Potions Group:[/color]
+• [color=#7fd4d4]Potion Limit[/color] — enable the potion drinking limit (default: on)
+• [color=#7fd4d4]Tracking Mode[/color] — choose between Counter (shared cooldown) and Slots (individual per-potion tracking) (default: Counter)
+• [color=#7fd4d4]HUD Display[/color] — Full (timer, limit, icons), Icons (icons only), Text (timer and limit only), or Hidden (default: Full)
+• [color=#7fd4d4]HUD Position[/color] — Bottom Right, Bottom Left, Top Right, or Top Left corner; top corners stack downward, bottom corners stack upward (default: Bottom Right)
+• [color=#7fd4d4]Exclude Sun's Dusk Potions[/color] — potions from the Sun's Dusk mod do not count toward the limit (default: on)
+• [color=#7fd4d4]Counter Mode[/color]:
+ ◦ [color=#7fd4d4]Max Potions[/color] — maximum number of potions allowed before the cooldown resets (default: [color=#7fd4d4]3[/color])
+ ◦ [color=#7fd4d4]Potion Cooldown[/color] — game-time seconds before the potion counter resets (default: [color=#7fd4d4]20[/color])
+• [color=#7fd4d4]Slots Mode[/color]:
+ ◦ [color=#7fd4d4]Potion Slots[/color] — number of potion slots available (default: [color=#7fd4d4]4[/color], max: [color=#7fd4d4]10[/color])
+
+[color=#8fd18a]Stats Group:[/color]
+• [color=#7fd4d4]Stat Limit[/color] — enable attribute and skill caps (default: on)
+• [color=#7fd4d4]Attribute Cap[/color] — maximum value for any attribute (default: [color=#7fd4d4]300[/color])
+• [color=#7fd4d4]Skill Cap[/color] — maximum value for any skill (default: [color=#7fd4d4]150[/color])
+
+[color=#8fd18a]Training Group:[/color]
+• [color=#7fd4d4]Training Limit[/color] — enable the per-level training session limit (default: on)
+• [color=#7fd4d4]Max Training Sessions[/color] — maximum training sessions allowed per level (default: [color=#7fd4d4]5[/color])
+
+[color=#8fd18a]Config-file only (edit [/color][color=#7fd4d4]scripts/sptLimits/shared/config.lua[/color][color=#8fd18a] directly):[/color]
+• [color=#7fd4d4]potions[/color] — potion record IDs that bypass the limit. Supports Lua patterns (e.g. [color=#7fd4d4]"^sd_.*"[/color])
+• [color=#7fd4d4]attributes[/color] — per-attribute spell IDs that bypass the cap while active
+• [color=#7fd4d4]skills[/color] — per-skill spell IDs that bypass the cap while active (e.g. Scroll of Icarian Flight for Acrobatics)
+
+[size=5][b][color=#6fb7e8]Stat Cap[/color][/b][/size]
+If any attribute exceeds the Attribute Cap or any skill exceeds the Skill Cap, your character collapses (fatigue drops to 0). To recover, wait for the fortify effect to expire or dispel it.
+• While collapsed, you can't create potions, enchant, or repair.
+• For most vanilla items, waiting 1 game-hour is enough.
+• Keep in mind that you cannot wait while levitating.
+• After recovery, your fatigue bar starts at 0.
+
+[size=5][b][color=#6fb7e8]Potion Limit — Counter Mode[/color][/b][/size]
+• Each potion drunk starts a cooldown timer (default: 20 game-seconds).
+• Drinking another potion during cooldown increments the counter and resets the timer.
+• At the limit (default: 3), the inventory UI blocks further drinks.
+• Waiting or sleeping at least 1 game-hour clears the cooldown immediately.
+• HUD shows countdown, limit, and one icon per drink consumed — stacked vertically from the anchor corner.
+• [b][color=#e8c26a]Exception:[/color][/b] Hotkeys bypass the inventory block. Drinking via hotkey past the limit causes overdose collapse.
+
+[size=5][b][color=#6fb7e8]Potion Limit — Slots Mode[/color][/b][/size]
+• Each potion drink occupies one slot. Slots track individual potion durations independently.
+• When all normal slots are full, the inventory UI blocks further drinks.
+• Drinking via hotkey when all slots are full fills the overflow slot and causes overdose collapse.
+• Slots free up when their potion effect expires or is dispelled.
+• HUD shows each occupied slot with its remaining duration and effect icon.
+• The overflow slot is displayed in red.
+
+[size=5][b][color=#6fb7e8]Training Limit[/color][/b][/size]
+You can train 5 times per level (configurable). The counter resets on level up. Once reached, trainers refuse service with a dialogue message.
+
+[size=5][b][color=#6fb7e8]Lua Interface[/color][/b][/size]
+Other mods can use [color=#7fd4d4]require('openmw.interfaces').sptLimits[/color]:
+• [color=#7fd4d4]isKnockedOut()[/color] — returns whether the player is collapsed
+• [color=#7fd4d4]excludePotion(id)[/color] / [color=#7fd4d4]includePotion(id)[/color] — manage potion exclusions at runtime
+• [color=#7fd4d4]skipAttribute(name)[/color] / [color=#7fd4d4]unskipAttribute(name)[/color] — temporarily bypass an attribute cap
+• [color=#7fd4d4]skipSkill(name)[/color] / [color=#7fd4d4]unskipSkill(name)[/color] — temporarily bypass a skill cap
+
+[size=5][b][color=#6fb7e8]Compatibility[/color][/b][/size]
+• Incompatible with mods that override fatigue calculation (uses Str + Wil + Agi + End).
+• Should be compatible with Potion Thrower as long as Potion Thrower is loaded after this mod.
+• Other mods can use the Lua interface to exclude their potions/food items.
+
+[size=5][b][color=#6fb7e8]Permissions[/color][/b][/size]
+Do whatever you want. Just credit me.
+
+[size=5][b][color=#6fb7e8]Changelog[/color][/b][/size]
+[code]2.2
+- Fixed Lua warnings that appeared when loading a game.
+2.1
+- Sulphur Pool potions (Tamriel Rebuilt) no longer count toward the potion limit or cause overdose death.
+- Rune Bow and Helm potions (Tamriel Rebuilt) no longer count toward the potion limit.
+- Added Text HUD display mode showing the timer and count without icons.
+- HUD Position now offers four corners (bottom-right, bottom-left, top-right, top-left).
+2.0beta
+- Training limit now uses Service Refusal dialogue instead of closing the Training window.
+- Added ESP plugin with a global variable for training blocking.
+2.0alpha5
+- Fixed training limit blocking.
+2.0alpha4
+- Added HUD Display setting (full/minimal/hidden) replacing the old toggle.
+- Added HUD Position setting (bottom/top).
+- Added per-drink icons to Counter mode HUD.
+2.0alpha3
+- Added in-game settings page (Potions, Stats, Training groups).
+- Added Slots tracking mode as an alternative to the Counter mode.
+- Bug fixes.
+2.0alpha2
+- HUD counter can be toggled off via hudCounterEnabled.
+2.0alpha
+- Complete rewrite to OpenMW Lua.
+- Configuration moved to config.lua.
+- Progressive limits for stats and potions removed.
+- Counter now works while in real time menu.
+- Option to exclude Sun's Dusk potions.
+- Option to exclude any potion.
+- Option to disable stat limit while spell active.[/code]
