@@ -33,7 +33,6 @@ local textElement = ui.create({
         text = "",
         textSize = 16,
         textColor = normalColor,
-        textFont = "Default",
         visible = false,
     },
 })

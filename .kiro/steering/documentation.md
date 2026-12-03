@@ -1,4 +1,10 @@
-# README Style
+# Documentation
+
+## Project Version
+
+We are working on version 2.2. All changelog entries go under the `2.2` heading unless explicitly told otherwise.
+
+## README Style
 
 When writing or editing the README, follow this style:
 
@@ -16,3 +22,12 @@ When writing or editing the README, follow this style:
 - No "Table of Contents" section.
 - End with short Compatibility and Permissions sections.
 - Tone: direct, concise, informative. No marketing language.
+
+## README Updates
+
+When asked to update the README, do NOT rewrite existing text with different wording. Instead:
+
+- Analyze what is missing from the README compared to the current code.
+- Analyze what has changed in the code that makes existing README content incorrect.
+- Only add missing information or correct factual inaccuracies (wrong paths, wrong defaults, missing features).
+- Preserve the original phrasing of everything that is still accurate.
