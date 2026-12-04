@@ -39,6 +39,7 @@ All settings are configurable in-game via the OpenMW settings menu under [b][col
 
 [size=5][b][color=#6fb7e8]Stat Cap[/color][/b][/size]
 If any attribute exceeds the Attribute Cap or any skill exceeds the Skill Cap, your character collapses (fatigue drops to 0). To recover, wait for the fortify effect to expire or dispel it.
+
 • While collapsed, you can't create potions, enchant, or repair.
 • For most vanilla items, waiting 1 game-hour is enough.
 • Keep in mind that you cannot wait while levitating.
@@ -65,6 +66,7 @@ You can train 5 times per level (configurable). The counter resets on level up. 
 
 [size=5][b][color=#6fb7e8]Lua Interface[/color][/b][/size]
 Other mods can use [color=#7fd4d4]require('openmw.interfaces').sptLimits[/color]:
+
 • [color=#7fd4d4]isKnockedOut()[/color] — returns whether the player is collapsed
 • [color=#7fd4d4]excludePotion(id)[/color] / [color=#7fd4d4]includePotion(id)[/color] — manage potion exclusions at runtime
 • [color=#7fd4d4]skipAttribute(name)[/color] / [color=#7fd4d4]unskipAttribute(name)[/color] — temporarily bypass an attribute cap
@@ -81,26 +83,33 @@ Do whatever you want. Just credit me.
 [size=5][b][color=#6fb7e8]Changelog[/color][/b][/size]
 [code]2.2
 - Fixed Lua warnings that appeared when loading a game.
+
 2.1
 - Sulphur Pool potions (Tamriel Rebuilt) no longer count toward the potion limit or cause overdose death.
 - Rune Bow and Helm potions (Tamriel Rebuilt) no longer count toward the potion limit.
 - Added Text HUD display mode showing the timer and count without icons.
 - HUD Position now offers four corners (bottom-right, bottom-left, top-right, top-left).
+
 2.0beta
 - Training limit now uses Service Refusal dialogue instead of closing the Training window.
 - Added ESP plugin with a global variable for training blocking.
+
 2.0alpha5
 - Fixed training limit blocking.
+
 2.0alpha4
 - Added HUD Display setting (full/minimal/hidden) replacing the old toggle.
 - Added HUD Position setting (bottom/top).
 - Added per-drink icons to Counter mode HUD.
+
 2.0alpha3
 - Added in-game settings page (Potions, Stats, Training groups).
 - Added Slots tracking mode as an alternative to the Counter mode.
 - Bug fixes.
+
 2.0alpha2
 - HUD counter can be toggled off via hudCounterEnabled.
+
 2.0alpha
 - Complete rewrite to OpenMW Lua.
 - Configuration moved to config.lua.
