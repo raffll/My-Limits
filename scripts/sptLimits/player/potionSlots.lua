@@ -27,6 +27,7 @@ local lastSent = {
     overflowOccupied = nil,
     slotKnockedOut = nil,
     slotAllFull = nil,
+    slotNormalFull = nil,
 }
 
 local function resetLastSent()
@@ -212,8 +213,8 @@ local function detectDrinks(knockedOutRef)
         if rok and rec then
             if not isPotionExcluded(spell.id, excludeSunsDusk) then
                 currentPotionSpellIds[spell.activeSpellId] = spell
-            elseif not excludedPotions[spell.id] then
-                excludedPotions[spell.id] = true
+            elseif not excludedPotions[spell.id:lower()] then
+                excludedPotions[spell.id:lower()] = true
                 core.sendGlobalEvent("sptLimitsExcludePotion", { recordId = spell.id })
             end
         end
@@ -389,9 +390,7 @@ end
 return {
     state = state,
     initSlots = initSlots,
-    isOverflowOccupied = isOverflowOccupied,
     areAllSlotsFull = areAllSlotsFull,
-    getOccupiedNormalCount = getOccupiedNormalCount,
     clearStorage = clearStorage,
     reset = reset,
     resetLastSent = resetLastSent,

@@ -199,10 +199,7 @@ local groupKeys = {
     "sptLimitsTraining",
 }
 
-local settings = {
-    l10n = l10n,
-    definitions = definitions,
-}
+local settings = {}
 
 function settings.get(key)
     local def = definitions[key]

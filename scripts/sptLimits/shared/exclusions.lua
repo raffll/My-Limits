@@ -16,6 +16,7 @@ end
 for _, entry in ipairs(config.ingredients or {}) do
     blockedIngredients[entry:lower()] = true
 end
+
 local function isPotionExcluded(id, excludeSunsDusk)
     local lowerId = id:lower()
     if excludedPotions[lowerId] then
@@ -37,6 +38,7 @@ end
 local function isIngredientBlocked(id)
     return blockedIngredients[id:lower()] == true
 end
+
 return {
     excludedPotions = excludedPotions,
     isPotionExcluded = isPotionExcluded,

@@ -82,6 +82,7 @@ interfaces.ItemUsage.addHandlerForType(types.Ingredient, function(ingredient, pl
     end
     return nil
 end)
+
 interfaces.ItemUsage.addHandlerForType(types.Apparatus, function(apparatus, player)
     if not settingsCache.statLimitEnabled and not settingsCache.potionLimitEnabled then
         return nil

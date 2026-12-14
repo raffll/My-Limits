@@ -100,8 +100,8 @@ local function detectDrinks(knockedOutRef)
         if rok and rec then
             if not isPotionExcluded(spell.id, excludeSunsDusk) then
                 currentIds[spell.activeSpellId] = spell
-            elseif not excludedPotions[spell.id] then
-                excludedPotions[spell.id] = true
+            elseif not excludedPotions[spell.id:lower()] then
+                excludedPotions[spell.id:lower()] = true
                 core.sendGlobalEvent("sptLimitsExcludePotion", { recordId = spell.id })
             end
         end
@@ -242,7 +242,6 @@ end
 return {
     state = state,
     reset = reset,
-    resetLastSent = resetLastSent,
     onUpdate = onUpdate,
     writeStorage = writeStorage,
     sendStateEvent = sendStateEvent,

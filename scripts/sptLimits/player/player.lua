@@ -16,7 +16,6 @@ local L = core.l10n("sptLimits")
 
 local excludedPotions = exclusions.excludedPotions
 local isPotionExcluded = exclusions.isPotionExcluded
-local blockedIngredients = exclusions.blockedIngredients
 
 local state = {}
 
@@ -90,8 +89,8 @@ local function initKnownPotionSpells()
         if rok and rec then
             if not isPotionExcluded(spell.id, excludeSunsDusk) then
                 knownIds[spell.activeSpellId] = true
-            elseif not excludedPotions[spell.id] then
-                excludedPotions[spell.id] = true
+            elseif not excludedPotions[spell.id:lower()] then
+                excludedPotions[spell.id:lower()] = true
                 core.sendGlobalEvent("sptLimitsExcludePotion", { recordId = spell.id })
             end
         end
@@ -106,9 +105,7 @@ local function initKnownPotionSpells()
 end
 
 settings.subscribe(function(key, newValue)
-    if training then
-        training.onSettingChanged(key)
-    end
+    training.onSettingChanged(key)
 
     if key == "potionLimitEnabled" or key == "statLimitEnabled" or key == "excludeSunsDusk" or key == "ingredientBlockEnabled" then
         if key == "potionLimitEnabled" and newValue then
@@ -221,10 +218,10 @@ return {
         end,
         onLoad = function(data)
             settings.registerPage()
-            if data and data.settings then
-                settings.loadAll(data.settings)
-            else
+            if not data then
                 settings.syncToStorage()
+            elseif data.settings then
+                settings.loadAll(data.settings)
             end
             settings.migrate()
             initState()
@@ -253,8 +250,8 @@ return {
         onSave = function()
             local saved = {
                 knockedOut = state.knockedOut,
-                trainCount = training and training.state.trainCount or 0,
-                trainLevel = training and training.state.trainLevel or 0,
+                trainCount = training.state.trainCount,
+                trainLevel = training.state.trainLevel,
                 settings = settings.saveAll(),
             }
 
@@ -335,46 +332,44 @@ return {
             return state.knockedOut
         end,
         excludePotion = function(recordId)
-            if recordId then
+            if type(recordId) == "string" then
                 excludedPotions[recordId:lower()] = true
                 core.sendGlobalEvent("sptLimitsExcludePotion", { recordId = recordId })
             end
         end,
         includePotion = function(recordId)
-            if recordId then
+            if type(recordId) == "string" then
                 excludedPotions[recordId:lower()] = nil
                 core.sendGlobalEvent("sptLimitsIncludePotion", { recordId = recordId })
             end
         end,
         blockIngredient = function(recordId)
-            if recordId then
-                blockedIngredients[recordId:lower()] = true
+            if type(recordId) == "string" then
                 core.sendGlobalEvent("sptLimitsBlockIngredient", { recordId = recordId })
             end
         end,
         allowIngredient = function(recordId)
-            if recordId then
-                blockedIngredients[recordId:lower()] = nil
+            if type(recordId) == "string" then
                 core.sendGlobalEvent("sptLimitsAllowIngredient", { recordId = recordId })
             end
         end,
         skipAttribute = function(attributeName)
-            if attributeName then
+            if type(attributeName) == "string" then
                 statChecker.skippedAttributes[attributeName] = true
             end
         end,
         unskipAttribute = function(attributeName)
-            if attributeName then
+            if type(attributeName) == "string" then
                 statChecker.skippedAttributes[attributeName] = nil
             end
         end,
         skipSkill = function(skillName)
-            if skillName then
+            if type(skillName) == "string" then
                 statChecker.skippedSkills[skillName] = true
             end
         end,
         unskipSkill = function(skillName)
-            if skillName then
+            if type(skillName) == "string" then
                 statChecker.skippedSkills[skillName] = nil
             end
         end,

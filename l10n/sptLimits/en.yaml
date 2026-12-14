@@ -52,7 +52,7 @@ settingSkillCapName: "Skill Cap"
 settingSkillCapDesc: "Maximum value for any skill."
 
 settingIngredientBlockEnabledName: "Block Inedible Ingredients"
-settingIngredientBlockEnabledDesc: "Minerals, gems, ores and scrap metal cannot be eaten. They still work in alchemy."
+settingIngredientBlockEnabledDesc: "Gems, pearls, ores, metals, stones, pigments, dyes, rubber and scrap metal cannot be eaten. They still work in alchemy."
 settingTrainingLimitEnabledName: "Training Limit"
 settingTrainingLimitEnabledDesc: "Enable the per-level training session limit."
 settingTrainingLimitName: "Max Training Sessions"
