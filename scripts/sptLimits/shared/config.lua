@@ -2,6 +2,7 @@ return {
     potionLimitEnabled = true,
     statLimitEnabled = true,
     trainingLimitEnabled = true,
+    trainingAutoDisable = true,
     hudCounterMode = "full",
     hudPosition = "bottomRight",
 
@@ -9,6 +10,7 @@ return {
     skillCap = 150,
     potionLimit = 3,
     trainingLimit = 5,
+    trainingAutoDisableLevel = 50,
     potionCooldown = 20,
     potionTrackingMode = "counter",
     potionSlotCount = 4,

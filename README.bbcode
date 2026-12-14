@@ -31,6 +31,8 @@ All settings are configurable in-game via the OpenMW settings menu under [b][col
 [color=#8fd18a]Training Group:[/color]
 • [color=#7fd4d4]Training Limit[/color] — enable the per-level training session limit (default: on)
 • [color=#7fd4d4]Max Training Sessions[/color] — maximum training sessions allowed per level (default: [color=#7fd4d4]5[/color])
+• [color=#7fd4d4]Auto-Disable Training Limit[/color] — lift the training limit once your level reaches the Auto-Disable Level (default: on)
+• [color=#7fd4d4]Auto-Disable Level[/color] — level at which the training limit is lifted (default: [color=#7fd4d4]50[/color], min: [color=#7fd4d4]2[/color], max: [color=#7fd4d4]100[/color])
 
 [color=#8fd18a]Config-file only (edit [/color][color=#7fd4d4]scripts/sptLimits/shared/config.lua[/color][color=#8fd18a] directly):[/color]
 • [color=#7fd4d4]potions[/color] — potion record IDs that bypass the limit. Supports Lua patterns (e.g. [color=#7fd4d4]"^sd_.*"[/color])
@@ -64,6 +66,10 @@ If any attribute exceeds the Attribute Cap or any skill exceeds the Skill Cap, y
 [size=5][b][color=#6fb7e8]Training Limit[/color][/b][/size]
 You can train 5 times per level (configurable). The counter resets on level up. Once reached, trainers refuse service with a dialogue message.
 
+• With Auto-Disable Training Limit on, the limit is not enforced while your level is at or above the Auto-Disable Level.
+• Turning Auto-Disable Training Limit off applies the limit again and keeps the sessions already counted for the current level.
+• Auto-Disable has no effect while Training Limit is off.
+
 [size=5][b][color=#6fb7e8]Lua Interface[/color][/b][/size]
 Other mods can use [color=#7fd4d4]require('openmw.interfaces').sptLimits[/color]:
 
@@ -81,7 +87,9 @@ Other mods can use [color=#7fd4d4]require('openmw.interfaces').sptLimits[/color]
 Do whatever you want. Just credit me.
 
 [size=5][b][color=#6fb7e8]Changelog[/color][/b][/size]
-[code]2.2.1
+[code]2.3
+- Added Auto-Disable Training Limit and Auto-Disable Level settings. The training limit is lifted once your level reaches the set level (default: on, level 50).
+2.2.1
 - Fixed "permission denied" when copying, moving or deleting the mod's files on Linux after unpacking.
 
 2.2

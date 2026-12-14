@@ -3,13 +3,20 @@ local types = require("openmw.types")
 local ui = require("openmw.ui")
 local interfaces = require("openmw.interfaces")
 local core = require("openmw.core")
-
 local settings = require("scripts.sptLimits.player.settings")
+
 local L = core.l10n("sptLimits")
 
 local state = {
     trainCount = 0,
     trainLevel = 0,
+}
+
+local trainingKeys = {
+    trainingLimitEnabled = true,
+    trainingLimit = true,
+    trainingAutoDisable = true,
+    trainingAutoDisableLevel = true,
 }
 
 local function blockTrainingWindow()
@@ -18,6 +25,24 @@ end
 
 local function unblockTrainingWindow()
     core.sendGlobalEvent("sptLimitsTrainBlock", { blocked = false })
+end
+
+local function isLimitActive()
+    if not settings.get("trainingLimitEnabled") then
+        return false
+    end
+    if settings.get("trainingAutoDisable") then
+        return types.Actor.stats.level(self).current < settings.get("trainingAutoDisableLevel")
+    end
+    return true
+end
+
+local function applyBlockState()
+    if isLimitActive() and state.trainCount >= settings.get("trainingLimit") then
+        blockTrainingWindow()
+    else
+        unblockTrainingWindow()
+    end
 end
 
 local function checkTrainingLevelReset()
@@ -35,6 +60,10 @@ interfaces.SkillProgression.addSkillLevelUpHandler(function(skillid, source, opt
     end
     if source == interfaces.SkillProgression.SKILL_INCREASE_SOURCES.Trainer then
         checkTrainingLevelReset()
+        if not isLimitActive() then
+            state.trainCount = state.trainCount + 1
+            return
+        end
         if state.trainCount >= settings.get("trainingLimit") then
             ui.showMessage(L("trainLimitReached"))
             return false
@@ -46,21 +75,9 @@ interfaces.SkillProgression.addSkillLevelUpHandler(function(skillid, source, opt
     end
 end)
 
-local function onSettingChanged(key, newValue)
-    if key == "trainingLimitEnabled" then
-        if not newValue then
-            unblockTrainingWindow()
-        elseif state.trainCount >= settings.get("trainingLimit") then
-            blockTrainingWindow()
-        end
-    elseif key == "trainingLimit" then
-        if settings.get("trainingLimitEnabled") then
-            if state.trainCount >= newValue then
-                blockTrainingWindow()
-            else
-                unblockTrainingWindow()
-            end
-        end
+local function onSettingChanged(key)
+    if trainingKeys[key] then
+        applyBlockState()
     end
 end
 
@@ -72,11 +89,7 @@ local function onLoad(data)
         state.trainCount = 0
         state.trainLevel = 0
     end
-    if settings.get("trainingLimitEnabled") and state.trainCount >= settings.get("trainingLimit") then
-        blockTrainingWindow()
-    else
-        unblockTrainingWindow()
-    end
+    applyBlockState()
 end
 
 return {

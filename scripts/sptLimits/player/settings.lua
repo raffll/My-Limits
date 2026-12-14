@@ -151,6 +151,28 @@ local definitions = {
         l10nDesc = "settingTrainingLimitDesc",
         order = 1,
     },
+    trainingAutoDisable = {
+        key = "trainingAutoDisable",
+        type = "boolean",
+        default = config.trainingAutoDisable,
+        renderer = "checkbox",
+        group = "sptLimitsTraining",
+        l10nName = "settingTrainingAutoDisableName",
+        l10nDesc = "settingTrainingAutoDisableDesc",
+        order = 2,
+    },
+    trainingAutoDisableLevel = {
+        key = "trainingAutoDisableLevel",
+        type = "number",
+        default = config.trainingAutoDisableLevel,
+        min = 2,
+        max = 100,
+        renderer = "number",
+        group = "sptLimitsTraining",
+        l10nName = "settingTrainingAutoDisableLevelName",
+        l10nDesc = "settingTrainingAutoDisableLevelDesc",
+        order = 3,
+    },
 }
 
 local subscribers = {}

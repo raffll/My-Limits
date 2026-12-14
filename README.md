@@ -35,6 +35,8 @@ All settings are configurable in-game via the OpenMW settings menu under **SPT L
 **Training Group:**
 - `Training Limit` — enable the per-level training session limit (default: on)
 - `Max Training Sessions` — maximum training sessions allowed per level (default: `5`)
+- `Auto-Disable Training Limit` — lift the training limit once your level reaches the Auto-Disable Level (default: on)
+- `Auto-Disable Level` — level at which the training limit is lifted (default: `50`, min: `2`, max: `100`)
 
 **Config-file only (edit `scripts/sptLimits/shared/config.lua` directly):**
 - `potions` — potion record IDs that bypass the limit. Supports Lua patterns (e.g. `"^sd_.*"`)
@@ -71,6 +73,9 @@ If any attribute exceeds the Attribute Cap or any skill exceeds the Skill Cap, y
 ## Training Limit
 
 You can train 5 times per level (configurable). The counter resets on level up. Once reached, trainers refuse service with a dialogue message.
+- With Auto-Disable Training Limit on, the limit is not enforced while your level is at or above the Auto-Disable Level.
+- Turning Auto-Disable Training Limit off applies the limit again and keeps the sessions already counted for the current level.
+- Auto-Disable has no effect while Training Limit is off.
 
 ## Lua Interface
 
@@ -94,6 +99,8 @@ Do whatever you want. Just credit me.
 ## Changelog
 
 ```
+2.3
+- Added Auto-Disable Training Limit and Auto-Disable Level settings. The training limit is lifted once your level reaches the set level (default: on, level 50).
 2.2.1
 - Fixed "permission denied" when copying, moving or deleting the mod's files on Linux after unpacking.
 
