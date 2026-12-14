@@ -28,6 +28,9 @@ All settings are configurable in-game via the OpenMW settings menu under [b][col
 • [color=#7fd4d4]Attribute Cap[/color] — maximum value for any attribute (default: [color=#7fd4d4]300[/color])
 • [color=#7fd4d4]Skill Cap[/color] — maximum value for any skill (default: [color=#7fd4d4]150[/color])
 
+[color=#8fd18a]Ingredients Group:[/color]
+• [color=#7fd4d4]Block Inedible Ingredients[/color] — minerals, gems, ores and scrap metal cannot be eaten (default: on)
+
 [color=#8fd18a]Training Group:[/color]
 • [color=#7fd4d4]Training Limit[/color] — enable the per-level training session limit (default: on)
 • [color=#7fd4d4]Max Training Sessions[/color] — maximum training sessions allowed per level (default: [color=#7fd4d4]5[/color])
@@ -35,6 +38,7 @@ All settings are configurable in-game via the OpenMW settings menu under [b][col
 • [color=#7fd4d4]Auto-Disable Level[/color] — level at which the training limit is lifted (default: [color=#7fd4d4]50[/color], min: [color=#7fd4d4]2[/color], max: [color=#7fd4d4]100[/color])
 
 [color=#8fd18a]Config-file only (edit [/color][color=#7fd4d4]scripts/sptLimits/shared/config.lua[/color][color=#8fd18a] directly):[/color]
+• [color=#7fd4d4]ingredients[/color] — fixed list of lowercase ingredient record IDs that cannot be eaten. Matching is case-insensitive
 • [color=#7fd4d4]potions[/color] — potion record IDs that bypass the limit. Supports Lua patterns (e.g. [color=#7fd4d4]"^sd_.*"[/color])
 • [color=#7fd4d4]attributes[/color] — per-attribute spell IDs that bypass the cap while active
 • [color=#7fd4d4]skills[/color] — per-skill spell IDs that bypass the cap while active (e.g. Scroll of Icarian Flight for Acrobatics)
@@ -70,11 +74,18 @@ You can train 5 times per level (configurable). The counter resets on level up. 
 • Turning Auto-Disable Training Limit off applies the limit again and keeps the sessions already counted for the current level.
 • Auto-Disable has no effect while Training Limit is off.
 
+[size=5][b][color=#6fb7e8]Inedible Ingredients[/color][/b][/size]
+• With Block Inedible Ingredients on, eating a listed ingredient from the inventory is refused with the message "This is not edible." and the ingredient stays in the inventory.
+• The list covers gems, pearls, raw ebony, raw glass, ores, scrap metal, scales and the Tamriel Data [color=#7fd4d4]T_IngMine_*[/color] minerals. Salts, bonemeal, grave dust, vampire dust and dreugh wax stay edible.
+• Alchemy still works: listed ingredients can be used as potion components whether the setting is on or off.
+• [b][color=#e8c26a]Limitation:[/color][/b] Quick keys, mwscripts and AI use bypass the block, because OpenMW does not route them through the inventory use handlers.
+
 [size=5][b][color=#6fb7e8]Lua Interface[/color][/b][/size]
 Other mods can use [color=#7fd4d4]require('openmw.interfaces').sptLimits[/color]:
 
 • [color=#7fd4d4]isKnockedOut()[/color] — returns whether the player is collapsed
 • [color=#7fd4d4]excludePotion(id)[/color] / [color=#7fd4d4]includePotion(id)[/color] — manage potion exclusions at runtime
+• [color=#7fd4d4]blockIngredient(id)[/color] / [color=#7fd4d4]allowIngredient(id)[/color] — add or remove an inedible ingredient at runtime
 • [color=#7fd4d4]skipAttribute(name)[/color] / [color=#7fd4d4]unskipAttribute(name)[/color] — temporarily bypass an attribute cap
 • [color=#7fd4d4]skipSkill(name)[/color] / [color=#7fd4d4]unskipSkill(name)[/color] — temporarily bypass a skill cap
 
@@ -88,6 +99,7 @@ Do whatever you want. Just credit me.
 
 [size=5][b][color=#6fb7e8]Changelog[/color][/b][/size]
 [code]2.3
+- Added the Block Inedible Ingredients setting (default: on). Minerals, gems, ores and scrap metal can no longer be eaten and show "This is not edible." instead. They still work in alchemy.
 - Added Auto-Disable Training Limit and Auto-Disable Level settings. The training limit is lifted once your level reaches the set level (default: on, level 50).
 - Fixed "permission denied" when copying, moving or deleting the mod's files on Linux after unpacking.
 

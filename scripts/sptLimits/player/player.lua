@@ -16,6 +16,7 @@ local L = core.l10n("sptLimits")
 
 local excludedPotions = exclusions.excludedPotions
 local isPotionExcluded = exclusions.isPotionExcluded
+local blockedIngredients = exclusions.blockedIngredients
 
 local state = {}
 
@@ -76,6 +77,7 @@ local function sendSettingsToGlobal()
         potionLimitEnabled = settings.get("potionLimitEnabled"),
         statLimitEnabled = settings.get("statLimitEnabled"),
         excludeSunsDusk = settings.get("excludeSunsDusk"),
+        ingredientBlockEnabled = settings.get("ingredientBlockEnabled"),
     })
 end
 
@@ -108,7 +110,7 @@ settings.subscribe(function(key, newValue)
         training.onSettingChanged(key)
     end
 
-    if key == "potionLimitEnabled" or key == "statLimitEnabled" or key == "excludeSunsDusk" then
+    if key == "potionLimitEnabled" or key == "statLimitEnabled" or key == "excludeSunsDusk" or key == "ingredientBlockEnabled" then
         if key == "potionLimitEnabled" and newValue then
             potionCounter.state.potionSpellIdsInitialized = false
             potionCounter.state.knownPotionSpellIds = {}
@@ -342,6 +344,18 @@ return {
             if recordId then
                 excludedPotions[recordId:lower()] = nil
                 core.sendGlobalEvent("sptLimitsIncludePotion", { recordId = recordId })
+            end
+        end,
+        blockIngredient = function(recordId)
+            if recordId then
+                blockedIngredients[recordId:lower()] = true
+                core.sendGlobalEvent("sptLimitsBlockIngredient", { recordId = recordId })
+            end
+        end,
+        allowIngredient = function(recordId)
+            if recordId then
+                blockedIngredients[recordId:lower()] = nil
+                core.sendGlobalEvent("sptLimitsAllowIngredient", { recordId = recordId })
             end
         end,
         skipAttribute = function(attributeName)

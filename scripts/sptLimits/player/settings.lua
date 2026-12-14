@@ -129,6 +129,16 @@ local definitions = {
         l10nDesc = "settingSkillCapDesc",
         order = 2,
     },
+    ingredientBlockEnabled = {
+        key = "ingredientBlockEnabled",
+        type = "boolean",
+        default = config.ingredientBlockEnabled,
+        renderer = "checkbox",
+        group = "sptLimitsIngredients",
+        l10nName = "settingIngredientBlockEnabledName",
+        l10nDesc = "settingIngredientBlockEnabledDesc",
+        order = 0,
+    },
     trainingLimitEnabled = {
         key = "trainingLimitEnabled",
         type = "boolean",
@@ -180,8 +190,14 @@ local previousValues = {}
 local subscribed = false
 local suppressNotifications = false
 
-local groupKeys =
-    { "sptLimitsPotions", "sptLimitsPotionsCounter", "sptLimitsPotionsSlots", "sptLimitsStats", "sptLimitsTraining" }
+local groupKeys = {
+    "sptLimitsPotions",
+    "sptLimitsPotionsCounter",
+    "sptLimitsPotionsSlots",
+    "sptLimitsStats",
+    "sptLimitsIngredients",
+    "sptLimitsTraining",
+}
 
 local settings = {
     l10n = l10n,
@@ -225,6 +241,7 @@ function settings.registerPage()
         { key = "sptLimitsPotionsCounter", name = "settingsPotionsCounterTitle" },
         { key = "sptLimitsPotionsSlots", name = "settingsPotionsSlotsTitle" },
         { key = "sptLimitsStats", name = "settingsStatsTitle" },
+        { key = "sptLimitsIngredients", name = "settingsIngredientsTitle" },
         { key = "sptLimitsTraining", name = "settingsTrainingTitle" },
     }
 

@@ -11,11 +11,14 @@ local mwscriptGlobals = world.mwscript.getGlobalVariables()
 
 local excludedPotions = exclusions.excludedPotions
 local isPotionExcluded = exclusions.isPotionExcluded
+local blockedIngredients = exclusions.blockedIngredients
+local isIngredientBlocked = exclusions.isIngredientBlocked
 
 local settingsCache = {
     potionLimitEnabled = config.potionLimitEnabled,
     statLimitEnabled = config.statLimitEnabled,
     excludeSunsDusk = config.excludeSunsDusk,
+    ingredientBlockEnabled = config.ingredientBlockEnabled,
 }
 
 local playerState = {
@@ -66,6 +69,19 @@ interfaces.ItemUsage.addHandlerForType(types.Potion, function(potion, player)
     return nil
 end)
 
+interfaces.ItemUsage.addHandlerForType(types.Ingredient, function(ingredient, player)
+    if not settingsCache.ingredientBlockEnabled then
+        return nil
+    end
+    if not types.Player.objectIsInstance(player) then
+        return nil
+    end
+    if isIngredientBlocked(ingredient.recordId) then
+        player:sendEvent("sptLimitsShowMessage", { text = L("notEdible") })
+        return false
+    end
+    return nil
+end)
 interfaces.ItemUsage.addHandlerForType(types.Apparatus, function(apparatus, player)
     if not settingsCache.statLimitEnabled and not settingsCache.potionLimitEnabled then
         return nil
@@ -129,6 +145,7 @@ return {
                 settingsCache.potionLimitEnabled = data.potionLimitEnabled
                 settingsCache.statLimitEnabled = data.statLimitEnabled
                 settingsCache.excludeSunsDusk = data.excludeSunsDusk
+                settingsCache.ingredientBlockEnabled = data.ingredientBlockEnabled
             end
         end,
         sptLimitsExcludePotion = function(data)
@@ -139,6 +156,16 @@ return {
         sptLimitsIncludePotion = function(data)
             if data and data.recordId then
                 excludedPotions[data.recordId:lower()] = nil
+            end
+        end,
+        sptLimitsBlockIngredient = function(data)
+            if data and data.recordId then
+                blockedIngredients[data.recordId:lower()] = true
+            end
+        end,
+        sptLimitsAllowIngredient = function(data)
+            if data and data.recordId then
+                blockedIngredients[data.recordId:lower()] = nil
             end
         end,
         sptLimitsTrainBlock = function(data)

@@ -3,6 +3,7 @@ local config = require("scripts.sptLimits.shared.config")
 
 local excludedPotions = {}
 local excludedPotionPatterns = {}
+local blockedIngredients = {}
 
 for _, entry in ipairs(config.potions or {}) do
     if entry:find("[%%%[%]%.%+%-%*%?%^%$%(%)]") then
@@ -12,6 +13,9 @@ for _, entry in ipairs(config.potions or {}) do
     end
 end
 
+for _, entry in ipairs(config.ingredients or {}) do
+    blockedIngredients[entry:lower()] = true
+end
 local function isPotionExcluded(id, excludeSunsDusk)
     local lowerId = id:lower()
     if excludedPotions[lowerId] then
@@ -30,7 +34,12 @@ local function isPotionExcluded(id, excludeSunsDusk)
     return false
 end
 
+local function isIngredientBlocked(id)
+    return blockedIngredients[id:lower()] == true
+end
 return {
     excludedPotions = excludedPotions,
     isPotionExcluded = isPotionExcluded,
+    blockedIngredients = blockedIngredients,
+    isIngredientBlocked = isIngredientBlocked,
 }
