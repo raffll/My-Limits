@@ -101,7 +101,6 @@ Do whatever you want. Just credit me.
 ```
 2.3
 - Added Auto-Disable Training Limit and Auto-Disable Level settings. The training limit is lifted once your level reaches the set level (default: on, level 50).
-2.2.1
 - Fixed "permission denied" when copying, moving or deleting the mod's files on Linux after unpacking.
 
 2.2
