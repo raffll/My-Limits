@@ -94,6 +94,9 @@ Do whatever you want. Just credit me.
 ## Changelog
 
 ```
+2.2.1
+- Fixed "permission denied" when copying, moving or deleting the mod's files on Linux after unpacking.
+
 2.2
 - Fixed Lua warnings that appeared when loading a game.
 

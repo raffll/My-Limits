@@ -2,7 +2,7 @@
 
 ## Project Version
 
-We are working on version 2.2. All changelog entries go under the `2.2` heading unless explicitly told otherwise.
+We are working on version 2.2.1. All changelog entries go under the `2.2.1` heading unless explicitly told otherwise.
 
 ## README Style
 
