@@ -105,7 +105,7 @@ end
 
 settings.subscribe(function(key, newValue)
     if training then
-        training.onSettingChanged(key, newValue)
+        training.onSettingChanged(key)
     end
 
     if key == "potionLimitEnabled" or key == "statLimitEnabled" or key == "excludeSunsDusk" then
